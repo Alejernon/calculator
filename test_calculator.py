@@ -12,6 +12,9 @@ def test_subract():
 def test_multiply():
 	assert multiply(4, 3) == 12
 
+def test_AC():
+	assert add(6, "AC") == "RESET"
+
 def test_divide_uneven():
 	# Arrange
 	a, b = 5, 2
