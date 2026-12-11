@@ -25,24 +25,24 @@ def test_divide_uneven():
 	assert result == 2.5
 
 def test_negative():
-	assert process_calculation("+","2","-3") == ("OK", -1.0, "")
+	assert process_calculation("add","2","-3") == ("OK", -1.0, "")
 
 def test_decimals():
-	assert process_calculation("*","2.5","4") == ("OK", 10.0, "")
+	assert process_calculation("multiply","2.5","4") == ("OK", 10.0, "")
 
 def test_white_space():
-	assert process_calculation(" + "," 2" ," 3 ") == ("OK", 5.0, "")
+	assert process_calculation(" add "," 2" ," 3 ") == ("OK", 5.0, "")
 
 def test_unknown_operation():
 	assert process_calculation("%", "5", "8") == \
 		("ERROR", "", "UNKNOWN_OPERATION")
 
 def test_invalid_number():
-	assert process_calculation("+", "hi", "3") == \
+	assert process_calculation("add", "hi", "3") == \
 		("ERROR", "", "INVALID_NUMBER")
 
 def test_division_by_zero():
-	assert process_calculation("/", "10", "0") == \
+	assert process_calculation("divide", "10", "0") == \
 		("ERROR", "", "DIVISION_BY_ZERO")
 
 

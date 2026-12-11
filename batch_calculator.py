@@ -22,7 +22,7 @@ def process_calculation(operation, a_text, b_text):
     a_text = a_text.strip()
     b_text = b_text.strip()
 
-    if ((operation != "+") and (operation != "-") and (operation != "*") and (operation != "/")):
+    if ((operation != "add") and (operation != "subtract") and (operation != "multiply") and (operation != "divide")):
         return("ERROR","","UNKNOWN_OPERATION")
     try:
         float(a_text)
@@ -33,16 +33,16 @@ def process_calculation(operation, a_text, b_text):
     a_text_float = float(a_text)
     b_text_float = float(b_text)
 
-    if((operation == "/") and (b_text_float == 0)):
+    if((operation == "divide") and (b_text_float == 0)):
         return("ERROR","","DIVISION_BY_ZERO")
     else:
-        if (operation == "+"):
+        if (operation == "add"):
             numeric_result = add(a_text_float, b_text_float)
-        elif (operation == "-"):
+        elif (operation == "subtract"):
             numeric_result = subtract(a_text_float, b_text_float)
-        elif (operation == "*"):
+        elif (operation == "multiply"):
             numeric_result = multiply(a_text_float, b_text_float)
-        elif (operation == "/"):
+        elif (operation == "divide"):
             numeric_result = divide(a_text_float, b_text_float)
         return("OK",numeric_result,"")
 
