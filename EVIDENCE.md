@@ -26,13 +26,13 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
+- Requirement and retained test: R2, test_calculator.py [R number, test file/function]
+- Expected result and actual failure: The expected result was to print "RESET", which would return the calculator to its initial state. However, due to the function not being present, and due to python's dynamic handling of variables, AC was calculated on as if it was a regular number, which would cause a TypeError 
+- Before/fix commits: Before- 4c2c2a4. Fix commit- 82692af
+- Failing/passing local runs: python3 -m pytest -v would produce the outcome "TypeERRor: unsupported operand type(s) for +: 'int' and 'str". saved in evidence/local-before.txt [commands, outcomes and saved log paths]
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- CI diagnosis: The code failed because AC was not defined, creating a TypeError. [event, runner, job, failed step and useful log message]
+- Cause and implementation fix: added an if statement in the execution functions so that the calculation will not be performed if AC is entered.
 
 ## 3. Repeatable checks and local hook
 
