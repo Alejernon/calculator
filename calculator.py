@@ -1,15 +1,23 @@
 # SCCM4910 lab project - a four-operation calculator
 
 def add(a, b):
+	if (a == "AC" or b == "AC"):
+		return("RESET")
 	return a + b
 
 def subtract(a, b):
+	if (a == "AC" or b == "AC"):
+		return("RESET")
 	return a - b
 
 def multiply(a, b):
+	if (a == "AC" or b == "AC"):
+		return("RESET")
 	return a * b  
 
 def divide (a, b):
+	if (a == "AC" or b == "AC"):
+		return("RESET")
 	return a / b
 
 def CircleArea(r):
