@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 watch_deployment.py
+mixed_container.csv
+normal_container.csv
+smokeStuff/smoke.actual.csv
