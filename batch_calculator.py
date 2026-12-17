@@ -44,7 +44,7 @@ def process_calculation(operation, a_text, b_text):
             numeric_result = multiply(a_text_float, b_text_float)
         elif (operation == "divide"):
             numeric_result = divide(a_text_float, b_text_float)
+        if (numeric_result.is_integer()):
+            numeric_result = int(numeric_result)
         return("OK",numeric_result,"")
-
-
  #   raise NotImplementedError("Complete process_calculation for the coursework")

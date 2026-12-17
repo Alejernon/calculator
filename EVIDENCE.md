@@ -36,22 +36,34 @@ missing feature is acceptable; retain the test in the final suite.
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: I have used the path scripts/check.sh
+-			I have used the invocation ./scripts/check.sh
+-			It has been used in my local pre-commit hook and in the GitHub Actions CI workflow
+- Prerequisites and hook installation: I created hooks/pre-commit. This file contained:
+-					#!/bin/sh
+-					./scripts/check.sh
+
+-					This file was enabled with: "git config core.hooksPath hooks" and made executable with: "chmod +x hooks/pre-commit" 					
+- Blocked commit attempt: The blocked attempt modified the function test_add to: "assert (2,3)==99999".the hook executed check.sh in scripts. pytest reported 13 tests passed and 1 failed, so the commit was rejected. the commit hash was 672af56 
+- Permitted commit after the fix: The permitted attempt restored test_add to its original state before the blocked commit attempt. when the hook ran scripts/check.sh all 14 tests passed, so the commit was allowed. the hash for this commit is 8e23036
+- Hook limitations and independent CI checks: the limitation of the hook is that it can be bypassed using "git commit -n" which is shorthand for no-verify. CI checks are still needed because they run directly on GitHub, even if the hook is bypassed.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Native normal/mixed runs: I used the commands:
+- python3 batch_runner.py data/normal.csv normal_out.csv
+- python3 batch_runner.py data/mixed.csv mixed_out.csv
+- the outputs were that for normal all 6 succeeded and for mixed 4 succeeded and 4 failed. results were stored in normal_out.csv and mixed_out.csv
+- Container build/run commands and image tag: image tag: calculator:1.0.0
+- I used the build command podman build -t calculator:1.0.0 .
+- I used the run commands podman run --rm -v "$PWD:/output" calculator:1.0.0 python3 batch_runner.py data/normal.csv /output/normal_container.csv
+- as well as podman run --rm -v "$PWD:/output" calculator:1.0.0 python3 batch_runner.py data/mixed.csv /output/mixed_container.csv
+- Input/output transfer: 
+- Mixed-run interpretation: the mixed-run had an even split of 4 successes and 4 errors. one of these errors was INVALID_NUMBER. running into errors did not stop processing the batch after they occured.
+- Python version and Docker environment: the python version was 3.12.3 and the podman version was 4.9.3. the operating system was Ubuntu Linux (x86_64). the container base image was docker.io/library/python:3.11-slim. the container working directory was /app. The application was packaged using a Dockerfile and executed using Podman.
 
 ## 5. Container checks in CI during development
 
