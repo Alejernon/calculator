@@ -30,7 +30,7 @@ missing feature is acceptable; retain the test in the final suite.
 - Expected result and actual failure: The expected result was to print "RESET", which would return the calculator to its initial state. However, due to the function not being present, and due to python's dynamic handling of variables, AC was calculated on as if it was a regular number, which would cause a TypeError 
 - Before/fix commits: Before- 4c2c2a4. Fix commit- 82692af
 - Failing/passing local runs: python3 -m pytest -v would produce the outcome "TypeERRor: unsupported operand type(s) for +: 'int' and 'str". saved in evidence/local-before.txt [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+- Failing/passing CI runs: 
 - CI diagnosis: The code failed because AC was not defined, creating a TypeError. [event, runner, job, failed step and useful log message]
 - Cause and implementation fix: added an if statement in the execution functions so that the calculation will not be performed if AC is entered.
 
@@ -76,9 +76,9 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 
+- Documented setup and commands tried: 
+- Outcome and any limitations: 
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
