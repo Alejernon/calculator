@@ -67,10 +67,12 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: The commit hash is 409c63f. The URL for the CI run is . The Evidence can be found in .
+- Test gate, image build and smoke-test outcomes: The test gate ran check.sh within the folder scripts within calculator, which succeeded. The image build ran docker build -t calculator:ci ,which succeeded. The Smoke test went into the scripts file and ran smock-check.sh, which passed.
+- Smoke fixture and expected-output check: The smoke test takes inputs using smokeStuff/smoke.csv, then runs the check script scripts/smoke-check.sh to see how it compares to the expected output smokeStuff/smoke.expected.csv
+- Three calculations take place during the tests. Addition is tested by seeing if 6 + 7 = 13. Multiplication is tested by seeing if 4 * 5 = 20. Division is tested by seeing if 10 / 2 = 5.
+- Failure handling: The workflow runs the test script before the container image is built, and the image will not be built if pytest fails.
+- If the build is successful, the smoke-check script compares the output to the expected CSV file. If the container fails, the output file is missing, or there is a difference between the CSV files, the smoke check will not return exit code 0 so CI will fail.
 
 ## 6. Reproduction notes
 
